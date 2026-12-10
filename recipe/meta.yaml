@@ -1,6 +1,6 @@
 {% set name = "scotch" %}
-{% set version = "7.0.13" %}
-{% set build = 1 %}
+{% set version = "7.0.18" %}
+{% set build = 0 %}
 {% set major = version.split('.')[0] %}
 {% set minor = version.split('.')[1] %}
 
@@ -11,7 +11,7 @@ package:
 source:
   fn: {{ name }}-v{{ version }}.tar.gz
   url: https://gitlab.inria.fr/scotch/scotch/-/archive/v{{ version }}/scotch-v{{ version }}.tar.gz
-  sha256: 6457d1f177fce9c07324b8c57ad1086402b0e61bd9ecf5c30b2b481944ea8fe7
+  sha256: 2cbdcf6da5a08ca31437d7c967b243b3c96d621409ecb710768de2aa2e09802d
   patches:
     - 0001-put-metis-headers-in-include-scotch.patch
     - 0002-fix-ptesmumps.h.patch
