@@ -9,16 +9,16 @@ origin: https://github.com/conda-forge/scotch-feedstock/pull/70
 author: Tobias Fischer
 ---
  CMakeLists.txt               | 3 +++
- src/libscotch/CMakeLists.txt | 8 ++++++++
- 2 files changed, 11 insertions(+)
+ src/libscotch/CMakeLists.txt | 7 +++++++
+ 2 files changed, 10 insertions(+)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index ee8e01f..88a0fa8 100644
+index 0906cdf8..689eff4f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -92,6 +92,9 @@ option(THREADS "Use multi-threading in Scotch and PT-Scotch" ON)
- # Use MPI with threads
- option(MPI_THREAD_MULTIPLE "Use multi-threading with MPI in PT-Scotch" ON)
+@@ -100,6 +100,9 @@ option(MPI_THREAD_MULTIPLE "Use multi-threading with MPI in PT-Scotch" ON)
+ # Build all executables
+ option(SCOTCH_BUILD_EXECUTABLES "Build all executables" ON)
  
 +# Build Dummysizes
 +option(BUILD_DUMMYSIZES "Build Dummysizes" ON)
@@ -27,36 +27,30 @@ index ee8e01f..88a0fa8 100644
  option(BUILD_PTSCOTCH "Build PT-Scotch" ON)
  
 diff --git a/src/libscotch/CMakeLists.txt b/src/libscotch/CMakeLists.txt
-index 4137e2c..2b095fa 100644
+index 7093e9a8..6b007722 100644
 --- a/src/libscotch/CMakeLists.txt
 +++ b/src/libscotch/CMakeLists.txt
-@@ -49,16 +49,24 @@
+@@ -50,6 +50,7 @@
  #  dummysizes  #
  ################
  
--add_executable(dummysizes dummysizes.c ${GENERATED_INCLUDE_DIR}/scotch.h)
 +if(BUILD_DUMMYSIZES)
-+add_executable(dummysizes dummysizes.c)
+ add_executable(dummysizes dummysizes.c)
  set_target_properties(dummysizes PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
  if(BUILD_PTSCOTCH)
--  add_executable(ptdummysizes dummysizes.c ${GENERATED_INCLUDE_DIR}/ptscotch.h)
-+  add_executable(ptdummysizes dummysizes.c)
-   set_target_properties(ptdummysizes PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
-   target_link_libraries(ptdummysizes PRIVATE MPI::MPI_C)
+@@ -59,6 +60,12 @@ if(BUILD_PTSCOTCH)
    set_target_properties(ptdummysizes PROPERTIES
      COMPILE_FLAGS -DSCOTCH_PTSCOTCH)
  endif()
- 
 +else() # BUILD_DUMMYSIZES
 +  add_executable(dummysizes IMPORTED GLOBAL)
 +  set_property(TARGET dummysizes PROPERTY IMPORTED_LOCATION "${CMAKE_SOURCE_DIR}/src/dummysizes/build-host/dummysizes")
 +  add_executable(ptdummysizes IMPORTED GLOBAL)
 +  set_property(TARGET ptdummysizes PROPERTY IMPORTED_LOCATION "${CMAKE_SOURCE_DIR}/src/dummysizes/build-host/ptdummysizes")
 +endif() # BUILD_DUMMYSIZES
-+
+ 
  ##############
  #  scotch.h  #
- ##############
 -- 
-2.49.0
+2.98.0
 
